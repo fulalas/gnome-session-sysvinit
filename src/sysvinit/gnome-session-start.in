@@ -53,6 +53,13 @@ case $SHELL in
         ;;
 esac
 
+# Restore the user language selected by GDM after loading profiles.
+if [ -n "${GDM_LANG:-}" ] &&
+   [ "$SESSION_NAME" != "gnome-login" ] &&
+   [ "${XDG_SESSION_CLASS:-}" != "greeter" ]; then
+    export LANG="$GDM_LANG"
+fi
+
 # Apply the user's locale region from GNOME Settings (mirrors old /usr/bin/gnome-session).
 REGION=$(G_MESSAGES_DEBUG='' gsettings get org.gnome.system.locale region 2>/dev/null)
 REGION=${REGION#\'}
