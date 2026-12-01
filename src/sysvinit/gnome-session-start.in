@@ -53,6 +53,11 @@ case $SHELL in
         ;;
 esac
 
+case "$GDM_LANG" in
+    ''|C|POSIX) ;;
+    *) [ "$SESSION_NAME" != "gnome-login" ] && export LANG="$GDM_LANG" ;;
+esac
+
 # Apply the user's locale region from GNOME Settings (mirrors old /usr/bin/gnome-session).
 REGION=$(G_MESSAGES_DEBUG='' gsettings get org.gnome.system.locale region 2>/dev/null)
 REGION=${REGION#\'}
