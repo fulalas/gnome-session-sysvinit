@@ -24,14 +24,10 @@ case $SHELL in
         fi
         ;;
     */zsh)
-        [ -z "$ZSH_NAME" ] && exec "$SHELL" "$0" "$@"
-        [ -d /etc/zsh ] && zdir=/etc/zsh || zdir=/etc
-        zhome=${ZDOTDIR:-$HOME}
-        [ -f $zdir/zprofile ] && . $zdir/zprofile
-        [ -f $zhome/.zprofile ] && . $zhome/.zprofile
-        [ -f $zdir/zlogin ] && . $zdir/zlogin
-        [ -f $zhome/.zlogin ] && . $zhome/.zlogin
-        emulate -R sh
+        zsess_tmp=`mktemp /tmp/zsess-env-XXXXXX`
+        $SHELL --login -c "/bin/sh -c 'export -p; echo umask \$(umask)' > $zsess_tmp"
+        . $zsess_tmp
+        rm -f $zsess_tmp
         ;;
     */csh|*/tcsh)
         # [t]cshrc is always sourced automatically.
